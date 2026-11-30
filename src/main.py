@@ -246,11 +246,36 @@ def main(cfg: dict):
     best_src_f1 = 0.0
 
     # 4. Vòng lặp Train & Eval
-    print(f"=== Bắt đầu Run: {run_name} | Model: {cfg['model_name']} | Device: {device} ===")
+    # Lấy chu kỳ eval target (mặc định = epochs nếu không khai báo hoặc để null)
+    eval_target_every = cfg.get("eval_target_every") or cfg["epochs"]
+
+    # Khi eval không cần tính gradient nên tăng batch_size gấp đôi cho nhanh
+    eval_bs = cfg["batch_size"] * 2
+    src_val_loader = DataLoader(
+        CrackDataset(val_imgs, val_masks, transform=val_tf),
+        batch_size=eval_bs,
+        shuffle=False,
+        num_workers=cfg["num_workers"],
+        pin_memory=True,
+    )
+    target_loaders = {}
+    for tgt_domain in cfg["target_domains"]:
+        t_imgs, t_masks = get_domain_pairs(data_root, tgt_domain)
+        target_loaders[tgt_domain] = DataLoader(
+            CrackDataset(t_imgs, t_masks, transform=val_tf),
+            batch_size=eval_bs,
+            shuffle=False,
+            num_workers=cfg["num_workers"],
+            pin_memory=True,
+        )
+
+    # 4. Vòng lặp Train & Eval
+    print(f"=== Run: {run_name} | Model: {cfg['model_name']} | Eval Target mỗi {eval_target_every} epoch ===")
     for epoch in range(1, cfg["epochs"] + 1):
         train_loss = train_one_epoch(model, train_loader, criterion, optimizer, scaler, device)
         scheduler.step()
 
+        # Luôn đánh giá trên tập Validation của Source (rất nhẹ, chỉ ~100 ảnh)
         src_metrics = evaluate_loader(model, src_val_loader, device)
         log_dict = {
             "epoch": epoch,
@@ -260,18 +285,24 @@ def main(cfg: dict):
             f"Source_{src_domain}/F1": src_metrics["F1"],
         }
 
+        # Chỉ đánh giá trên các Target Domains theo chu kỳ eval_target_every (hoặc ở epoch cuối)
         tgt_summary = []
-        for tgt_name, tgt_loader in target_loaders.items():
-            tgt_metrics = evaluate_loader(model, tgt_loader, device)
-            log_dict[f"Target_{tgt_name}/IoU"] = tgt_metrics["IoU"]
-            log_dict[f"Target_{tgt_name}/F1"] = tgt_metrics["F1"]
-            tgt_summary.append(f"{tgt_name} F1: {tgt_metrics['F1']}%")
+        if (epoch % eval_target_every == 0) or (epoch == cfg["epochs"]):
+            for tgt_name, tgt_loader in target_loaders.items():
+                tgt_metrics = evaluate_loader(model, tgt_loader, device)
+                log_dict[f"Target_{tgt_name}/IoU"] = tgt_metrics["IoU"]
+                log_dict[f"Target_{tgt_name}/F1"] = tgt_metrics["F1"]
+                tgt_summary.append(f"{tgt_name} F1: {tgt_metrics['F1']}%")
 
         wandb.log(log_dict, step=epoch)
-        print(
+
+        log_msg = (
             f"Epoch [{epoch:02d}/{cfg['epochs']:02d}] | Loss: {train_loss:.4f} | "
-            f"Src ({src_domain}) F1: {src_metrics['F1']}% | " + " | ".join(tgt_summary)
+            f"Src ({src_domain}) F1: {src_metrics['F1']}%"
         )
+        if tgt_summary:
+            log_msg += " | " + " | ".join(tgt_summary)
+        print(log_msg)
 
         if src_metrics["F1"] > best_src_f1:
             best_src_f1 = src_metrics["F1"]
@@ -279,7 +310,6 @@ def main(cfg: dict):
 
     torch.save(model.state_dict(), save_dir / "last_model.pth")
     wandb.finish()
-    print(f"\nHoàn tất! Checkpoint lưu tại: {save_dir}")
 
 
 # ---> PHẢI CÓ ĐOẠN NÀY Ở CUỐI FILE <---
