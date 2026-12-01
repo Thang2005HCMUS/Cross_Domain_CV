@@ -179,7 +179,7 @@ def train_one_epoch(model, loader, criterion, optimizer, scaler, device):
 
 # ... (giữ nguyên toàn bộ phần trên từ import đến hết hàm train_one_epoch) ...
 
-def main(cfg: dict, config_path: str)
+def main(cfg: dict, config_path: str):
     seed_everything(cfg["seed"])
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
