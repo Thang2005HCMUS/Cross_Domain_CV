@@ -1,6 +1,6 @@
 {
   "exp_name": "SegFormerB0_DeepCrack_Baseline",
-  "wandb_project": "CrossDomain-Crack-Survey",
+  "wandb_project": "crack_segmentation_CV",
   "tags": ["baseline", "source-only", "transformer-lite"],
 
   "model_name": "segformer_b0",

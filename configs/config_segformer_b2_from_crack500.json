@@ -1,6 +1,6 @@
 {
   "exp_name": "SegFormerB2_Crack500_Baseline",
-  "wandb_project": "CrossDomain-Crack-Survey",
+  "wandb_project": "crack_segmentation_CV",
   "tags": ["baseline", "source-only", "crack500-source"],
 
   "model_name": "segformer_b2",

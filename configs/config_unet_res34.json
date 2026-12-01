@@ -1,6 +1,6 @@
 {
   "exp_name": "UNetRes34_DeepCrack_Baseline",
-  "wandb_project": "CrossDomain-Crack-Survey",
+  "wandb_project": "crack_segmentation_CV",
   "tags": ["baseline", "source-only", "cnn"],
 
   "model_name": "unet_resnet34",

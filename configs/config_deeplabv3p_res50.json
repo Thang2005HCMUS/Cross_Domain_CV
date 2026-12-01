@@ -1,6 +1,6 @@
 {
   "exp_name": "DeepLabV3pRes50_DeepCrack_Baseline",
-  "wandb_project": "CrossDomain-Crack-Survey",
+  "wandb_project": "crack_segmentation_CV",
   "tags": ["baseline", "source-only", "cnn-multiscale"],
 
   "model_name": "deeplabv3p_resnet50",
