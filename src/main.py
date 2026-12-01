@@ -15,7 +15,7 @@ from albumentations.pytorch import ToTensorV2
 from sklearn.model_selection import train_test_split
 from tqdm import tqdm
 import wandb
-
+from datetime import datetime
 from models import build_model
 
 
@@ -183,8 +183,11 @@ def main(cfg: dict):
     seed_everything(cfg["seed"])
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
-    # 1. Khởi tạo W&B theo đúng tên model/thí nghiệm trong file .json
-    run_name = cfg["exp_name"]
+    # 1. Tạo tên Run = <tên_file_json>_<YYYYMMDD_HHMMSS> (đảm bảo thứ tự từ điển tăng dần theo thời gian)
+    config_stem = Path(config_path).stem
+    timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+    run_name = f"{config_stem}_{timestamp}"
+
     wandb.init(
         entity="nnm-hcmus",
         project=cfg["wandb_project"],

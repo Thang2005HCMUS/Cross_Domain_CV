@@ -1,0 +1,24 @@
+{
+  "exp_name": "SegFormerB2_Crack500_Baseline",
+  "wandb_project": "CrossDomain-Crack-Survey",
+  "tags": ["baseline", "source-only", "crack500-source"],
+
+  "model_name": "segformer_b2",
+  "pretrained": true,
+
+  "data_root": "./data/domains",
+  "source_domain": "Crack500",
+  "target_domains": ["DeepCrack", "Masonry", "Ceramic", "CFD"],
+  "img_size": 512,
+  "val_split": 0.2,
+  "seed": 42,
+
+  "epochs": 20,
+  "eval_target_every": 5,
+  "batch_size": 8,
+  "num_workers": 2,
+  "lr": 1e-4,
+  "weight_decay": 1e-4,
+  "amp": true,
+  "save_dir": "./checkpoints"
+}
