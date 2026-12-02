@@ -2,7 +2,7 @@ import torch
 import torch.nn as nn
 import segmentation_models_pytorch as smp
 from typing import Dict, Tuple, Optional
-
+from dg_modules import DGCrackSegmenter
 
 class CrackCrossDomainModel(nn.Module):
     """
