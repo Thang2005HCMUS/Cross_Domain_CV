@@ -17,7 +17,7 @@ from tqdm import tqdm
 import wandb
 from datetime import datetime
 from models import build_model
-from losses import TopologyCLDiceLoss,
+from losses import TopologyCLDiceLoss
 
 # ==========================================
 # 1. REPRODUCIBILITY & DATASET
