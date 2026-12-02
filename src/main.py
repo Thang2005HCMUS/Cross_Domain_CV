@@ -17,7 +17,7 @@ from tqdm import tqdm
 import wandb
 from datetime import datetime
 from models import build_model
-
+from losses import TopologyCLDiceLoss,
 
 # ==========================================
 # 1. REPRODUCIBILITY & DATASET
@@ -235,7 +235,7 @@ def main(cfg: dict, config_path: str):
 
     # 3. Khởi tạo đúng 1 Model theo config
     model = build_model(cfg["model_name"], pretrained=cfg["pretrained"]).to(device)
-    criterion = BCEDiceLoss(bce_weight=0.5)
+    criterion = TopologyCLDiceLoss(alpha=0.3) if cfg.get("loss_type") == "cldice" else BCEDiceLoss(bce_weight=0.5)
     optimizer = torch.optim.AdamW(
         model.parameters(), lr=cfg["lr"], weight_decay=cfg["weight_decay"]
     )
