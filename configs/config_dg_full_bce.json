@@ -1,0 +1,21 @@
+{
+  "wandb_project": "CrossDomain-Crack-Survey",
+  "tags": ["DG", "Slide32", "Full-DG"],
+  "model_name": "dg_segformer_b2_full",
+  "loss_type": "bce_dice",
+  "pretrained": true,
+  "data_root": "./data/domains",
+  "source_domain": "DeepCrack",
+  "target_domains": ["Crack500", "Masonry", "Ceramic", "CFD"],
+  "img_size": 512,
+  "val_split": 0.2,
+  "seed": 42,
+  "epochs": 30,
+  "eval_target_every": 5,
+  "batch_size": 8,
+  "num_workers": 2,
+  "lr": 1e-4,
+  "weight_decay": 1e-4,
+  "amp": true,
+  "save_dir": "./checkpoints"
+}

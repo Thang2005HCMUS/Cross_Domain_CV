@@ -1,0 +1,22 @@
+{
+  "wandb_project": "CrossDomain-Crack-Survey",
+  "tags": ["UDA", "Slide30-31", "FDA-MIC", "Target-CFD"],
+  "model_name": "segformer_b2",
+  "pretrained": true,
+  "data_root": "./data/domains",
+  "source_domain": "DeepCrack",
+  "adapt_target_domain": "CFD",
+  "target_domains": ["Crack500", "Masonry", "Ceramic", "CFD"],
+  "mic_weight": 0.5,
+  "img_size": 512,
+  "val_split": 0.2,
+  "seed": 42,
+  "epochs": 25,
+  "eval_target_every": 5,
+  "batch_size": 8,
+  "num_workers": 2,
+  "lr": 1e-4,
+  "weight_decay": 1e-4,
+  "amp": true,
+  "save_dir": "./checkpoints"
+}

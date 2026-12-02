@@ -118,7 +118,14 @@ def build_model(model_name: str, pretrained: bool = True) -> CrackCrossDomainMod
     Hàm factory khởi tạo nhanh các cấu hình model tiêu chuẩn cho Survey.
     """
     weights = "imagenet" if pretrained else None
-
+    if model_name == "dg_segformer_b2_full":
+        return DGCrackSegmenter("segformer", "mit_b2", weights, use_tdd=True, use_featmix=True, use_causal=True)
+    elif model_name == "dg_segformer_b2_featmix":
+        return DGCrackSegmenter("segformer", "mit_b2", weights, use_tdd=False, use_featmix=True, use_causal=False)
+    elif model_name == "dg_segformer_b2_tdd":
+        return DGCrackSegmenter("segformer", "mit_b2", weights, use_tdd=True, use_featmix=False, use_causal=False)
+    elif model_name == "dg_unet_res34_full":
+        return DGCrackSegmenter("unet", "resnet34", weights, use_tdd=True, use_featmix=True, use_causal=True)
     presets = {
         # Nhóm CNN thuần (Baseline cổ điển)
         "unet_resnet34": ("unet", "resnet34"),
