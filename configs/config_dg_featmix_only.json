@@ -1,5 +1,5 @@
 {
-  "wandb_project": "CrossDomain-Crack-Survey",
+  "wandb_project": "crack_segmentation_CV",
   "tags": ["DG", "Slide32", "Ablation", "FeatMix"],
   "model_name": "dg_segformer_b2_featmix",
   "loss_type": "bce_dice",

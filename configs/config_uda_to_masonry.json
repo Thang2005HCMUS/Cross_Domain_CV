@@ -1,5 +1,5 @@
 {
-  "wandb_project": "CrossDomain-Crack-Survey",
+  "wandb_project": "crack_segmentation_CV",
   "tags": ["UDA", "Slide30-31", "FDA-MIC", "Target-Masonry"],
   "model_name": "segformer_b2",
   "pretrained": true,
