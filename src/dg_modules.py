@@ -173,20 +173,20 @@ class DGCrackSegmenter(nn.Module):
         if self.use_tdd:
             x = self.tdd(x)
 
-        # 2. Trích xuất đặc trưng qua từng stage của Encoder + trộn thống kê FeatMix
-        stages = self.net.encoder.get_stages()
-        features = []
-        for i, stage in enumerate(stages):
-            x = stage(x)
-            if self.use_featmix and i in [1, 2, 3]:
-                x = self.featmix_layers[i - 1](x)
-            features.append(x)
+        # 2. Trích xuất toàn bộ đặc trưng đa tỷ lệ từ Encoder (tương thích mọi backbone SMP)
+        features = list(self.net.encoder(x))
 
-        # 3. Lọc kênh nhân quả (Causal Channel Attention)
+        # 3. Áp dụng FeatMix lên các tầng đặc trưng nông/trung gian (index 1, 2, 3)
+        if self.use_featmix:
+            for idx in [1, 2, 3]:
+                if idx < len(features):
+                    features[idx] = self.featmix_layers[idx - 1](features[idx])
+
+        # 4. Lọc kênh nhân quả (Causal Channel Attention)
         if self.use_causal:
             features = [block(f) for block, f in zip(self.causal_blocks, features)]
 
-        # 4. Giải mã ra bản đồ vết nứt
+        # 5. Giải mã ra bản đồ vết nứt
         decoder_output = self.net.decoder(features)
         logits = self.net.segmentation_head(decoder_output)
         return {"logits": logits}
